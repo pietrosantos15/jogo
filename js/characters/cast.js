@@ -1,6 +1,6 @@
 /**
  * Elenco do jogo. Para criar um personagem novo, adicione outro bloco aqui.
- *   hair.style  : cacheado | liso | ondulado | coques | bone | coque | calvo | touca
+ *   hair.style  : cacheado | liso | franja | longo | ondulado | coques | bone | coque | calvo | touca
  *   outfit.type : moletom | jaqueta | cardigan | blazer | uniforme | avental
  *   voice       : tom do "blip" da fala (Hz)
  */
@@ -10,8 +10,8 @@
     {
       id: 'matheus', name: 'Matheus', color: '#e5533d', voice: 210,
       bio: 'Gente boa, distraído e péssimo mentiroso.',
-      skin: 'media', eyes: '#7a4a22', hair: { style: 'cacheado', color: '#6a3d25' },
-      outfit: { type: 'moletom', color: '#e0503c', pants: '#3a4672' },
+      skin: 'bege', eyes: '#5a3620', beard: '#2a2028', hair: { style: 'franja', color: '#2b2228' },
+      outfit: { type: 'jaqueta', color: '#34323e', trim: '#4a4856', shirt: '#1f1d28', chain: '#dfe5ee', pants: '#55535f' },
     },
     {
       id: 'pietro', name: 'Pietro', color: '#2f8f9d', voice: 175,
@@ -20,10 +20,10 @@
       outfit: { type: 'jaqueta', color: '#2a8a96', trim: '#ffc53d', pants: '#4a4f63' },
     },
     {
-      id: 'livia', name: 'Lívia', color: '#d99a1c', voice: 330,
+      id: 'julia', name: 'Julia', color: '#d99a1c', voice: 330,
       bio: 'Capitã do 2º B. Ganha no futsal e na resposta.',
-      skin: 'morena', eyes: '#4a2a1c', lips: '#a8354a',
-      hair: { style: 'ondulado', color: '#4a2238', clip: '#ffd23f' },
+      skin: 'bege', eyes: '#3a2420', lips: '#b8324a', earring: '#dfe5ee',
+      hair: { style: 'longo', color: '#241f2e' },
       outfit: { type: 'cardigan', color: '#f2b632', trim: '#7a4fc0', pants: '#41548c' },
     },
     {

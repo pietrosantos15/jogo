@@ -43,6 +43,13 @@
       for (const [x, y, r] of puffs) p.ellipse(x + 2, y + r * 0.6, r * 0.8, r * 0.3, '#d9e8f4', { only: ['#ffffff'] });
       p.rect(0, 30, 90, 4, '#ffffff'); for (let i = 0; i < p.buf.length; i++) if (Math.floor(i / 90) >= 29) p.buf[i] = 0;
     });
+    tex('fx:faixa', 150, 34, (p) => {
+      p.rect(0, 2, 150, 1, '#7c5a58').rect(4, 3, 142, 24, '#5e3428').rect(5, 4, 140, 22, '#fff3d6').rect(5, 24, 140, 2, '#e3c088');
+      const t1 = 'FELIZ ANIVERSARIO', t2 = 'PIETRO';
+      E.kit.text(p, t1, Math.round(75 - E.kit.textWidth(t1) / 2), 6, '#2f8f9d');
+      E.kit.text(p, t2, Math.round(75 - E.kit.textWidth(t2, 2) / 2), 13, '#e5533d', 2);
+      for (const [x, y, c] of [[12, 9, '#ffc53d'], [20, 18, '#d6508c'], [32, 15, '#4fa057'], [114, 16, '#ffc53d'], [126, 19, '#2f8f9d'], [135, 9, '#d6508c']]) p.rect(x, y, 3, 3, c);
+    });
     // balões de emoção
     const K = '#2a2440';
     const signs = {

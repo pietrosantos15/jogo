@@ -63,7 +63,7 @@
       ],
       drums: 'kk......kk......',
     },
-    romance: {
+    ternura: {
       bpm: 72, vol: 0.95,
       parts: [
         { inst: 'pad', notes: 'C4+E4+G4+B4:8 B3+E4+G4:8 A3+C4+F4:8 B3+D4+G4:8' },

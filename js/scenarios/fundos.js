@@ -49,8 +49,6 @@
       K.tree(pc, 812, 178, 1.5, 17, leaf);
       const r = K.random(6);
       for (let i = 0; i < 12; i++) { const x = 750 + r() * 124, y = 62 + r() * 28; pc.ellipse(x, y, 3.4, 4, '#ffb03d', { line: '#a85a2a' }).rect(x - 2, y - 2, 1, 2, '#ffe08a'); }
-      // coração entalhado (pista sutil)
-      K.text(pc, 'M♥L', 806, 148, '#e8b888', 1);
       // luz do pôr do sol
       if (sunset) { pc.poly([[640, 60], [960, 30], [960, 260], [420, 262]], '#ffb060', { alpha: 0.13 }); pc.poly([[720, 90], [900, 60], [800, 262], [540, 262]], '#ffe0a0', { alpha: 0.12 }); }
       K.grade(pc, time);

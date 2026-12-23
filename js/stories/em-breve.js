@@ -5,12 +5,12 @@
 (function (E) {
   'use strict';
   [
-    { id: 'print-do-grupo', number: 2, title: 'O Print do Grupo', tagline: 'Fofoca em tempo real', cast: ['bia', 'caio', 'livia'],
+    { id: 'print-do-grupo', number: 2, title: 'O Print do Grupo', tagline: 'Fofoca em tempo real', cast: ['bia', 'caio', 'julia'],
       description: 'Um print vazou do grupo da turma e agora todo mundo é suspeito. Bia jura que não foi ela. Pela primeira vez, talvez seja verdade.',
       cover: { scenario: 'patio', time: 'dia', x: 190, tint: ['#d6508c', 0.3], portraits: [['bia', 'chocado', 42, false]] } },
-    { id: 'final-interclasse', number: 3, title: 'A Final do Interclasse', tagline: 'Paz na prova, guerra no futsal', cast: ['caio', 'livia', 'pietro'],
+    { id: 'final-interclasse', number: 3, title: 'A Final do Interclasse', tagline: 'Paz na prova, guerra no futsal', cast: ['caio', 'julia', 'pietro'],
       description: 'Um goleiro com medo de bola, uma jogada que ninguém entende e quarenta minutos para virar lenda.',
-      cover: { scenario: 'quadra', time: 'tarde', x: 150, tint: ['#e5703d', 0.22], portraits: [['caio', 'bravo', 6, false], ['livia', 'debochado', 78, true]] } },
+      cover: { scenario: 'quadra', time: 'tarde', x: 150, tint: ['#e5703d', 0.22], portraits: [['caio', 'bravo', 6, false], ['julia', 'debochado', 78, true]] } },
     { id: 'gabarito-perdido', number: 4, title: 'O Gabarito Perdido', tagline: 'Um crime quase perfeito', cast: ['sonia', 'pietro', 'caio'],
       description: 'O gabarito da prova da professora Sônia sumiu da sala dos professores. Ela tem uma lista de suspeitos. É a chamada.',
       cover: { scenario: 'sala', time: 'dia', x: 70, tint: ['#6a4fae', 0.3], portraits: [['sonia', 'desconfiado', 44, false]] } },

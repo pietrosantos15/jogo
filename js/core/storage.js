@@ -22,7 +22,7 @@
 
   /* ---------- progresso ---------- */
   E.saves = {
-    FORMAT: 1,
+    FORMAT: 2,
     load(storyId) { const s = read(`save:${storyId}`, null); return s && s.v === this.FORMAT ? s : null; },
     store(storyId, data) { write('last', storyId); return write(`save:${storyId}`, { v: this.FORMAT, at: Date.now(), ...data }); },
     remove(storyId) { write(`save:${storyId}`, null); },

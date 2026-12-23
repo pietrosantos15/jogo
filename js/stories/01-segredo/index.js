@@ -10,7 +10,7 @@
     tagline: 'Mistério, amizade e duas coxinhas',
     duration: 'Cerca de 20 minutos',
     description: 'Matheus anda distraído, grudado no celular e com desculpas cada vez piores. Pietro, seu melhor amigo, quer saber o que ele esconde antes da final do interclasse.',
-    cast: ['matheus', 'pietro', 'bia', 'caio', 'livia'],
+    cast: ['matheus', 'pietro', 'bia', 'caio', 'julia'],
     cover: { scenario: 'fundos', time: 'tarde', x: 40, portraits: [['matheus', 'nervoso', 8, false], ['pietro', 'desconfiado', 76, true]] },
     vars: { amizade: 0, desconfianca: 0 },
     clues: {
@@ -24,9 +24,9 @@
     start: 'chegada',
     scenes: E.roteiros.segredo,
     endings: [
-      { id: 'cofre', title: 'O Cofre', text: 'Pietro riu, abraçou a causa e guardou o segredo. Pena que ele não era o único com olhos naquela escola.' },
-      { id: 'vela', title: 'Vela Oficial', text: 'Coxinha toda sexta, desculpas profissionais e uma vaga vitalícia de vela. Pietro negociou bem.' },
-      { id: 'gelo', title: 'Gelo de Três Dias (Úteis)', text: 'Doeu um pouco. Mas amizade boa aguenta conversa difícil, e o gelo derreteu em quatro minutos.' },
+      { id: 'surpresa', title: 'A Pior Cara de Surpresa', text: 'Pietro fingiu que não sabia de nada. Ninguém acreditou, mas todo mundo aplaudiu.' },
+      { id: 'socio', title: 'Sócio da Própria Festa', text: 'Coxinha garantida, desculpas profissionais e um cargo na diretoria. Pietro negociou bem.' },
+      { id: 'abraco', title: 'Um Dia Adiantado', text: 'O melhor presente chegou antes do bolo: descobrir que o amigo nunca tinha ido embora.' },
     ],
   });
 })(window.Escolares);

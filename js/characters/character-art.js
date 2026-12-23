@@ -15,13 +15,14 @@
 
   const SKINS = {
     clara:   { base: '#f7c9a3', dark: '#df9f7b', line: '#a9604c', blush: '#f0907f' },
+    bege:    { base: '#f2c197', dark: '#d6976c', line: '#9a5a44', blush: '#e88872' },
     media:   { base: '#e8ad7d', dark: '#c98558', line: '#8b4f36', blush: '#dd7a62' },
     morena:  { base: '#c08154', dark: '#9b603b', line: '#623621', blush: '#b85a48' },
     escura:  { base: '#8f5a3c', dark: '#6f412b', line: '#40231a', blush: '#a04a40' },
   };
 
   /** Cria a rampa de três tons de um tecido/cabelo. */
-  const ramp = (c) => ({ base: c, dark: mix(c, '#221a44', 0.32), light: mix(c, '#fff0c8', 0.28), line: mix(c, '#1a1426', 0.62) });
+  const ramp = (c, shine = 0.28) => ({ base: c, dark: mix(c, '#221a44', 0.32), light: mix(c, '#fff0c8', shine), line: mix(c, '#1a1426', 0.62) });
 
   /* ================= CABELOS ================= */
   /* Cada estilo tem `back` (atrás do corpo) e `front` (por cima do rosto). */
@@ -61,6 +62,29 @@
           p.ellipse(-14, -10, 4.6, 3.6, d.clip, { line: mix(d.clip, '#1a1426', 0.5) });
           p.ellipse(-15, -11, 1.5, 1, '#fff6d0', { only: [d.clip] });
         }
+      },
+    },
+    /** Volumoso, com franja caída para os lados (Matheus). */
+    franja: {
+      back(p, h) { p.blob([[-20, 0], [-21, -14], [-8, -28], [10, -27], [19, -15], [17, 0], [2, 6], [-14, 11], [-19, 8]], h.dark, { line: h.line }); },
+      front(p, h) {
+        p.blob([[-20, 3], [-23, -12], [-15, -26], [1, -31], [15, -26], [21, -13], [19, -1], [16, -7], [12, -14], [7, -17], [3, -11], [-4, -6], [-10, -6], [-14, -1], [-16, 7]], h.base, { line: h.line });
+        p.poly([[-16, -16], [-4, -26], [7, -25], [-5, -20], [-13, -10]], h.light, { only: [h.base] });
+        p.poly([[9, -24], [16, -19], [17, -11], [12, -18]], h.light, { only: [h.base] });
+        p.capsule(6, -28, 5, -16, 0.8, 0.8, h.dark, { only: [h.base, h.light] }).capsule(-6, -17, -9, -7, 0.8, 0.8, h.dark, { only: [h.base, h.light] });
+        p.poly([[-7, -29], [-3, -34], [2, -30]], h.base, { line: h.line });
+      },
+    },
+    /** Comprido e liso, repartido de lado (Julia). */
+    longo: {
+      back(p, h) {
+        p.blob([[-20, -10], [-10, -25], [8, -26], [18, -14], [20, 8], [21, 30], [19, 50], [8, 53], [-4, 50], [-16, 54], [-24, 50], [-24, 26], [-22, 6]], h.dark, { line: h.line });
+        for (const x of [-20, -15, 16]) p.capsule(x, 16, x, 48, 0.8, 0.8, h.light, { only: [h.dark] });
+      },
+      front(p, h) {
+        p.blob([[-20, 26], [-22, 4], [-20, -14], [-9, -27], [7, -28], [18, -18], [21, -2], [20, 24], [17, 10], [15, -5], [9, -16], [5, -20], [-2, -13], [-11, -7], [-15, 4], [-16, 24]], h.base, { line: h.line });
+        p.poly([[-16, -12], [-6, -23], [2, -24], [-8, -15], [-15, -3]], h.light, { only: [h.base] });
+        p.poly([[10, -23], [16, -17], [18, -7], [13, -16]], h.light, { only: [h.base] });
       },
     },
     /** Dois coques afro (Bia). */
@@ -225,6 +249,11 @@
     if (big) p.rect(p.ox + 4 * p.s, p.oy + 6.5 * p.s, 2, 2, skin.dark).rect(p.ox + 5 * p.s, p.oy + 7.5 * p.s, 2, 1, skin.line);
     else p.rect(Math.round(p.ox + 4 * p.s), Math.round(p.oy + 7 * p.s), 1, 1, skin.line);
 
+    if (d.beard) { // bigodinho e cavanhaque ralos
+      const b = mix(skin.dark, d.beard, 0.5), on = { only: [skin.base, skin.dark] };
+      p.capsule(-2, 10.6, 3.4, 9.8, 0.9, 0.9, b, on).capsule(5, 9.8, 10.4, 10.6, 0.9, 0.9, b, on);
+      p.ellipse(4.5, 19, 5, 1.9, b, on);
+    }
     drawMouth(p, o.talk && !['aberto', 'grito'].includes(face.mouth) ? 'fala' : face.mouth, skin, big, d.lips);
 
     if (d.glasses) {
@@ -344,9 +373,10 @@
       p.capsule(-13, 68, 13, 68, 1.4, 1.4, c.dark, { only: [c.base] });
     } else if (o.type === 'jaqueta' || o.type === 'cardigan' || o.type === 'blazer') {
       const top = o.type === 'cardigan' ? 27 : 25;
+      const shirt = o.shirt || '#fbf7ec', shirtDark = o.shirt ? mix(o.shirt, '#000000', 0.3) : '#d3cfdc';
       p.poly([[-6, top], [8, top], [7, 45], [5, 69], [-3, 69], [-5, 45]], shirt, { line: c.line });
       p.poly([[-5, top], [-1, 40], [-2, 68], [-4, 60]], shirtDark, { only: [shirt] });
-      if (o.type !== 'blazer') {
+      if (o.type !== 'blazer' && !o.shirt) {
         p.poly([[-6, 24], [1, 31], [8, 24], [5, 23], [1, 26], [-3, 23]], o.trim || '#ffc53d', { line: c.line });
         p.ellipse(4, 41, 1.8, 2, o.trim || '#ffc53d', { only: [shirt, shirtDark] });
       }
@@ -360,6 +390,7 @@
         p.poly([[11, 24], [6, 25], [3, 43], [11, 36]], c.light, { line: c.line });
         p.ellipse(1, 52, 1.2, 1.2, '#ffc53d');
       }
+      if (o.chain) p.capsule(-4, 28, 1, 37, 0.7, 0.7, o.chain).capsule(1, 37, 6, 28, 0.7, 0.7, o.chain);
       if (o.type === 'cardigan') for (const y of [38, 47, 56, 64]) p.ellipse(9.4, y, 1, 1, '#fffbe8');
     } else { // uniforme (camiseta) e avental
       const trim = o.trim || '#ffc53d';

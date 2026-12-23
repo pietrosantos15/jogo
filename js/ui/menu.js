@@ -40,7 +40,7 @@
     s.showActor('matheus', { x: 690, face: 'rindo', pose: 'solto', flip: true });
     s.actors.forEach((a) => { a.silent = true; });
     let t = 0, i = 0;
-    const lines = [['caio', 'musica'], ['bia', 'exclama'], ['matheus', 'coracao'], ['pietro', 'duvida'], ['bia', 'pontos']];
+    const lines = [['caio', 'musica'], ['bia', 'exclama'], ['matheus', 'musica'], ['pietro', 'duvida'], ['bia', 'pontos']];
     s.onTick = (dt) => { t += dt; if (t > 3600) { t = 0; const [who, k] = lines[i++ % lines.length]; const a = s.actor(who); if (a) { a.emote(k); a.hop = 1; } } };
   };
 })(window.Escolares);

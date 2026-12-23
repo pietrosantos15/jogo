@@ -72,7 +72,7 @@
       );
       const cast = make('ul', 'cast big');
       for (const c of E.characters.all().filter((x) => !x.hidden)) {
-        const secret = c.id === 'livia' && !E.stories.all().some((s) => E.saves.endings(s.id).length);
+        const secret = c.id === 'julia' && !E.stories.all().some((s) => E.saves.endings(s.id).length);
         const li = make('li');
         const cv = E.graphics.portrait(c.id);
         const t = make('div');

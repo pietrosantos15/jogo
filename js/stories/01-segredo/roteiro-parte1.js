@@ -6,7 +6,7 @@
 
   const matheus = (f, t, x) => fala('matheus', f, t, x);
   const pietro = (f, t, x) => fala('pietro', f, t, x);
-  const livia = (f, t, x) => fala('livia', f, t, x);
+  const julia = (f, t, x) => fala('julia', f, t, x);
   const bia = (f, t, x) => fala('bia', f, t, x);
   const caio = (f, t, x) => fala('caio', f, t, x);
   const sonia = (f, t, x) => fala('sonia', f, t, x);
@@ -98,7 +98,7 @@
       matheus('surpreso', '…!'),
       ajusta('matheus', { pose: 'celular', face: 'feliz' }),
       pausa(700),
-      narra('Matheus olha o celular embaixo da carteira. E sorri. {400}Um sorriso *meio bobo*, inclusive.'),
+      narra('Matheus olha o celular embaixo da carteira. E sorri. {400}Um sorriso *de quem tá aprontando*, inclusive.'),
       reage('pietro', 'duvida'),
       sonia('desconfiado', 'Matheus. O que tem de tão engraçado na fórmula de Bhaskara?'),
       escolha('A professora está vindo. O que você faz?', [
@@ -111,7 +111,7 @@
         ]),
         op('Fingir que estava usando a calculadora', [
           matheus('nervoso', 'É a calculadora, professora! Tô calculando o… {300}x.'),
-          sonia('debochado', 'E a calculadora mandou figurinha de coraçãozinho?'),
+          sonia('debochado', 'E a calculadora mandou figurinha de gato dançando?'),
           matheus('envergonhado', '…{400}É um modelo novo.'),
           ajusta('matheus', { pose: 'solto' }),
         ]),
@@ -180,7 +180,7 @@
       pietro('desconfiado', 'Você odeia morango. Você chorou com um iogurte no sexto ano.'),
       matheus('envergonhado', 'Eu amadureci, tá? As pessoas mudam, Pietro.'),
       caio('surpreso', 'Mano, ele chorou MESMO. Eu tava lá. Foi lindo.'),
-      cida('debochado', 'Deixa o menino. Tá aqui, meu amor. E tem um guardanapo a mais, viu?'),
+      cida('debochado', 'Deixa o menino. Tá aqui, meu amor. E o *resto* tá combinado, viu?'),
       ajusta('matheus', { pose: 'bandeja' }),
       pensa('pietro', 'pensativo', 'A Dona Cida deu uma *piscadinha*? {300}Por que a Dona Cida deu uma piscadinha?'),
       pista('suco'),
@@ -229,36 +229,36 @@
       musica('suspeita'),
       pausa(500),
       pensa('pietro', 'pensativo', 'Um espião. {400}No 2º A.'),
-      livia('debochado', 'Nossa, que cara de velório.'),
-      entra('livia', { x: 396, from: 'direita', face: 'debochado', pose: 'cintura', speed: 80, flip: true }),
+      julia('debochado', 'Nossa, que cara de velório.'),
+      entra('julia', { x: 396, from: 'direita', face: 'debochado', pose: 'cintura', speed: 80, flip: true }),
       ajusta('bia', { flip: false }),
-      narra('*Lívia*, capitã do 2º B. Doze gols no campeonato, a língua mais afiada da escola e um suco na mão.'),
-      pietro('bravo', 'Lívia. Veio espionar pessoalmente agora?'),
-      livia('rindo', 'Espionar o quê? Vocês correm de lado, Pietro. *De lado.* Dá pra ver do ônibus.'),
+      narra('*Julia*, capitã do 2º B. Doze gols no campeonato, a língua mais afiada da escola e um suco na mão.'),
+      pietro('bravo', 'Julia. Veio espionar pessoalmente agora?'),
+      julia('rindo', 'Espionar o quê? Vocês correm de lado, Pietro. *De lado.* Dá pra ver do ônibus.'),
       caio('triste', 'Era pra ser intimidador…'),
-      livia('debochado', 'Foi, foi. Eu fiquei com muito medo de rir e engasgar com o suco.'),
+      julia('debochado', 'Foi, foi. Eu fiquei com muito medo de rir e engasgar com o suco.'),
       escolha('O que Pietro responde?', [
         op('Provocar de volta', [
           pietro('debochado', 'Aproveita e ri agora, porque sábado você vai chorar.'),
-          livia('feliz', 'Olha só, ele fala! {200}Gostei. Vou fazer um gol e dedicar pra você.'),
+          julia('feliz', 'Olha só, ele fala! {200}Gostei. Vou fazer um gol e dedicar pra você.'),
           bia('rindo', 'Tá, essa foi boa.'),
         ]),
         op('Perguntar quem contou', [
-          define('perguntouLivia'),
+          define('perguntouJulia'),
           pietro('desconfiado', 'Quem te contou da jogada?'),
-          livia('pensativo', 'Uma capitã não revela suas fontes. {300}Mas olha… {200}cuida melhor do teu goleiro.'),
+          julia('pensativo', 'Uma capitã não revela suas fontes. {300}Mas olha… {200}cuida melhor do teu goleiro.'),
           caio('surpreso', 'Eu? O que tem eu?'),
-          livia('debochado', 'Nada, fofo. Continua postando.'),
+          julia('debochado', 'Nada, fofo. Continua postando.'),
         ]),
         op('Fazer cara de mistério e não falar nada', [
           pietro('desconfiado', '…'),
-          livia('desconfiado', '…'),
+          julia('desconfiado', '…'),
           pietro('desconfiado', '……'),
-          livia('rindo', 'Tá, você tá precisando ir ao banheiro ou isso é um olhar?'),
+          julia('rindo', 'Tá, você tá precisando ir ao banheiro ou isso é um olhar?'),
         ]),
       ]),
-      livia('feliz', 'Bom, tenho compromisso. Beijo pra quem perde!', { flip: false }),
-      sai('livia', 'direita'),
+      julia('feliz', 'Bom, tenho compromisso. Boa sorte pra quem perde!', { flip: false }),
+      sai('julia', 'direita'),
       bia('bravo', 'Insuportável. {400}O cabelo dela é maravilhoso, mas insuportável.'),
       pietro('pensativo', 'Bia… {300}quem do time anda sumido essa semana?'),
       bia('pensativo', 'Sumido? Sei lá, o Mathe…'),

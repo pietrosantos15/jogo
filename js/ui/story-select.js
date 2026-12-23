@@ -12,7 +12,7 @@
     const cast = make('ul', 'cast');
     for (const id of story.cast) {
       const c = E.characters.get(id);
-      const secret = story.available && id === 'livia' && !E.saves.endings(story.id).length;
+      const secret = story.available && id === 'julia' && !E.saves.endings(story.id).length;
       const li = make('li');
       const cv = E.graphics.portrait(id);
       if (secret || !story.available) cv.classList.add('shadow');
