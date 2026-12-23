@@ -14,7 +14,7 @@
   function inicio() {
     mostra('inicio');
     const ids = ['maria', 'laura', 'matheus', 'julia', 'pietro'];
-    const a = M.monta({ fundo: 'patio', titulo: true, atores: Object.fromEntries(ids.map((id, i) => [id, { y: 412, dir: i < 3 ? 1 : -1, pose: ['parado', 'bracos', 'galinha', 'galinha', 'come'][i], rosto: i === 2 || i === 3 ? 'rindo' : 'feliz', tam: 1.12 }])),
+    const a = M.monta({ fundo: 'patio', titulo: true, atores: Object.fromEntries(ids.map((id, i) => [id, { y: 412, dir: i < 3 ? 1 : -1, pose: ['parado', 'bracos', 'galinha', 'galinha', 'come'][i], rosto: i === 2 || i === 3 ? 'rindo' : 'feliz'}])),
       atualiza() { ids.forEach((id, i) => { a[id].x = M.W / 2 + (i - 2) * Math.min(125, (M.W - 100) / 5); }); } });
     $('jogar').focus({ focusVisible: false });
   }
@@ -23,15 +23,14 @@
     mostra('selecao'); M.cena = null; $('selecao').scrollTop = 0;
     $('cartoes').replaceChildren(...Historias.map((h, i) => {
       const b = document.createElement('button'), tela = document.createElement('canvas'), s = document.createElement('span'), forte = document.createElement('strong');
-      tela.width = 640; tela.height = 400; b.className = 'cartao'; const c = tela.getContext('2d');
+      b.className = 'cartao';
       forte.textContent = h.titulo || `História ${i + 1}`; s.append(forte);
       if (h.emBreve) {
-        b.disabled = true; c.fillStyle = '#a82f1e'; c.fillRect(0, 0, 640, 400);
-        c.fillStyle = '#c93c28'; c.strokeStyle = '#7d1f12'; c.lineWidth = 12; c.beginPath(); c.arc(320, 170, 58, Math.PI, 0); c.lineTo(378, 200); c.moveTo(262, 170); c.lineTo(262, 200); c.stroke();
-        c.fillStyle = '#ffc62e'; c.beginPath(); c.roundRect(230, 185, 180, 135, 22); c.fill(); c.stroke(); c.fillStyle = '#7d1f12'; c.beginPath(); c.arc(320, 240, 16, 0, 7); c.fill(); c.fillRect(313, 245, 14, 38);
+        b.disabled = true;
+        Pixel.pinta(tela, 48, 30, c => { const P = (...r) => px(c, ...r); P('#a82f1e', 0, 0, 48, 30); P('#7d1f12', 19, 6, 10, 9); P('#c9d3d6', 20, 7, 8, 8); P('#a82f1e', 22, 9, 4, 6); P(TINTA, 16, 13, 16, 13); P('#ffc62e', 17, 14, 14, 11); P('#ffd86b', 17, 14, 14, 2); P('#e08a2c', 17, 23, 14, 2); P(TINTA, 23, 17, 2, 5); P(TINTA, 22, 17, 4, 2); });
         s.append('Em breve');
       } else {
-        b.classList.add('aberta'); h.capa(c); const g = salvo[h.id] || {}; s.append(h.resumo);
+        b.classList.add('aberta'); Pixel.pinta(tela, 144, 90, c => h.capa(c)); const g = salvo[h.id] || {}; s.append(h.resumo);
         const e = document.createElement('em'); e.textContent = g.parte ? 'Continuar de onde parou' : g.melhor ? `Melhor resultado: ${g.melhor} de 3 estrelas` : 'Jogar agora'; s.append(e);
         b.onclick = () => { Som.clique(); joga(h); };
       }
@@ -53,7 +52,7 @@
     const notas = g.notas.filter(Boolean), total = Math.max(1, Math.round(notas.reduce((s, n) => s + n, 0) / notas.length));
     g.parte = 0; g.melhor = Math.max(g.melhor || 0, total); grava(); Som.vitoria(); M.aoPausar = null;
     const corpo = document.createElement('div'), est = document.createElement('div'), p = document.createElement('p'); p.textContent = h.fim; est.className = 'estrelas';
-    est.innerHTML = [1, 2, 3].map(k => `<svg viewBox="0 0 24 24" class="${k <= total ? 'tem' : ''}"><path d="m12 2 3 6.600 7 .8-5.200 4.800 1.500 7-6.300-3.600-6.300 3.600 1.500-7L2 9.400l7-.8z"/></svg>`).join('');
+    est.innerHTML = [1, 2, 3].map(k => `<svg viewBox="0 0 24 24" class="${k <= total ? 'tem' : ''}"><path d="M11 2h2v3h1v3h8v2h-2v2h-2v2h-1v3h1v4h-2v-1h-2v-1h-4v1H8v1H6v-4h1v-3H6v-2H4v-2H2V8h8V5h1z"/></svg>`).join('');
     est.setAttribute('role', 'img'); est.setAttribute('aria-label', `${total} de 3 estrelas`); corpo.append(est, p);
     const r = await M.painel(h.titulo, 'Fim!', corpo, [['Escolher outra história', 'menu'], ['Jogar de novo', 'denovo']]);
     if (esta !== rodada) return; r === 'menu' ? selecao() : joga(h, 0);

@@ -1,22 +1,25 @@
 /* Motor: laço do jogo, câmera, entrada, diálogo e painéis. */
 const $ = id => document.getElementById(id);
 const Motor = (() => {
-  const tela = $('palco'), c = tela.getContext('2d');
+  const tela = $('palco');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const M = { t: 0, W: 960, H: 540, topo: 0, cena: null, teclas: { esq: false, dir: false }, aoAgir: null, pausado: false, treme: 0 };
-  let esc = 1, tarefas = [], pops = [], falando = null, avancar = null, fecharPausa = null;
+  let tarefas = [], pops = [], falando = null, avancar = null, fecharPausa = null;
 
   function tamanho() {
     const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
-    tela.width = Math.round(w * d); tela.height = Math.round(h * d);
-    M.W = Math.max(560, 540 * w / h); esc = tela.width / M.W; M.H = tela.height / esc; M.topo = -(M.H - 540) * .5;
+    // cada pixel do jogo ocupa um número inteiro de pixels da tela
+    let k = Math.max(1, Math.round(w * d * PX / Math.max(560, 540 * w / h)));
+    if (k > 1 && h * d / k * PX < 490) k--;
+    M.lw = Math.ceil(w * d / k); M.lh = Math.ceil(h * d / k); M.W = M.lw * PX; M.H = M.lh * PX; M.topo = grade((540 - M.H) * .5);
+    tela.style.width = M.lw * k / d + 'px'; tela.style.height = M.lh * k / d + 'px';
   }
   addEventListener('resize', tamanho); tamanho();
 
   // Esperas usam o relógio do jogo: param na pausa e somem ao sair da história.
   M.ate = fn => new Promise(ok => tarefas.push({ fn, ok }));
   M.espera = s => { let r = s; return M.ate(dt => (r -= dt) <= 0); };
-  M.pop = (x, y, txt, cor = '#fff8e6', tam = 30) => pops.push({ x, y, txt, cor, tam, v: 1 });
+  M.pop = (x, y, txt, cor = '#fff8e6', n = 1) => pops.push({ x, y, txt, cor, n, v: 1 });
 
   M.limpa = () => {
     tarefas = []; pops = []; falando = avancar = M.aoAgir = fecharPausa = null; M.pausado = false; M.treme = 0;
@@ -44,8 +47,7 @@ const Motor = (() => {
   };
 
   function retrato(id, rosto) {
-    const r = $('retrato'), x = r.getContext('2d'); x.fillStyle = ELENCO[id].fundo; x.fillRect(0, 0, 220, 220);
-    boneco(x, { id, x: 100, y: 390, tam: 2.35, rosto, t: 1, semSombra: true });
+    Pixel.pinta($('retrato'), 32, 32, x => { x.fillStyle = ELENCO[id].fundo; x.fillRect(0, 0, 96, 96); boneco(x, { id, x: 45, y: 171, rosto, t: 1, semSombra: true }); });
   }
   M.fala = (id, texto, rosto = 'feliz') => new Promise(ok => {
     const a = M.cena?.atores[id]; if (a) a.rosto = rosto;
@@ -103,21 +105,21 @@ const Motor = (() => {
   }
 
   // --- laço ---
-  function desenha() {
-    const k = M.cena; if (!k) return;
-    const tremor = calmo.matches ? 0 : M.treme, dx = tremor * Math.sin(M.t * 60) * 7;
-    c.setTransform(esc, 0, 0, esc, (dx - k.cam) * esc, -M.topo * esc);
-    const v = { x0: k.cam - 10, x1: k.cam + M.W + 10, y0: M.topo, y1: M.topo + M.H, semPlaca: k.titulo && M.H < 700 };
+  function desenha() { if (M.cena) Pixel.pinta(tela, M.lw, M.lh, quadro); }
+  function quadro(c) {
+    const k = M.cena, cam = grade(k.cam);
+    const tremor = calmo.matches ? 0 : M.treme, dx = grade(tremor * Math.sin(M.t * 60) * 9);
+    c.translate(dx - cam, -M.topo);
+    const v = { x0: cam - 12, x1: cam + M.W + 12, y0: M.topo, y1: M.topo + M.H, semPlaca: k.titulo && M.H < 700 };
     Cenarios[k.fundo](c, v, calmo.matches ? 0 : M.t);
     k.meio?.(c, v);
     for (const a of Object.values(k.atores).sort((a, b) => a.y - b.y)) if (!a.some) boneco(c, { ...a, t: M.t + a.fase, falando: falando === a.id });
     k.frente?.(c, v);
-    c.textAlign = 'center'; c.lineJoin = 'round';
     for (const p of pops) {
-      c.globalAlpha = Math.min(1, p.v * 2.5); c.font = `400 ${p.tam}px "Titan One",sans-serif`; c.lineWidth = 8; c.strokeStyle = TINTA; c.fillStyle = p.cor;
-      const y = p.y - (1 - p.v) * 50; c.strokeText(p.txt, p.x, y); c.fillText(p.txt, p.x, y);
+      if (p.v < .3 && Math.floor(p.v * 25) % 2) continue; // pisca antes de sumir
+      const meia = p.txt.length * 12 * p.n + 9;
+      letreiro(c, p.txt, Math.max(cam + meia, Math.min(cam + M.W - meia, p.x)), p.y - (1 - p.v) * 50, p.cor, p.n);
     }
-    c.globalAlpha = 1;
   }
   M.quadro = dt => {
     if (!M.pausado) {

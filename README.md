@@ -1,6 +1,6 @@
 # Histórias do recreio
 
-Jogo 2D de navegador. Abra o `index.html` com dois cliques: não precisa instalar nada.
+Jogo 2D em pixel art, de navegador. Abra o `index.html` com dois cliques: não precisa instalar nada.
 
 O menu leva a uma tela com várias histórias. A primeira, **A história do Matheus**, tem quatro minigames; as outras estão reservadas como "Em breve".
 
@@ -13,6 +13,7 @@ O menu leva a uma tela com várias histórias. A primeira, **A história do Math
 ## Onde mexer
 
 - `js/personagens.js`: elenco (cabelo, roupa, cores) e desenho dos personagens
+- `js/pixel.js`: a grade de pixels e a paleta de cores do jogo
 - `js/cenarios.js`: fundos da escola, corredor, pátio e objetos
 - `js/historias/`: uma história por arquivo
 - `js/motor.js`: diálogo, escolhas, painéis, câmera e controles
@@ -26,7 +27,7 @@ Crie `js/historias/02-nome.js`, inclua o arquivo no `index.html` antes de `em-br
 ```js
 Historias.push({
   id: 'nome', titulo: 'Título', resumo: 'Aparece no cartão.', fim: 'Frase final.',
-  capa(c) { Cenarios.patio(c, { x0: 0, x1: 640, y0: 0, y1: 460 }, 1); },
+  capa(c) { c.translate(-60, -141); Cenarios.patio(c, { x0: 0, x1: 540, y0: 0, y1: 480 }, 1); },
   partes: [async () => {
     Motor.monta({ fundo: 'patio', atores: { pietro: { x: 300 } } });
     await Motor.fala('pietro', 'Oi!', 'rindo');

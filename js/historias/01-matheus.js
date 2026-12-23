@@ -50,7 +50,7 @@ const Historias = window.Historias = [];
     M.aoAgir = () => {
       if (!voo || voo.deMatheus || travado || voo.p < .35) return;
       const falta = Math.abs(1 - voo.p) * voo.T;
-      if (falta > .17) { travado = true; a.matheus.pose = 'rebate'; a.matheus.volta = .25; M.pop(a.matheus.x, 200, 'Cedo!', '#ff9bb4', 24); return; }
+      if (falta > .17) { travado = true; a.matheus.pose = 'rebate'; a.matheus.volta = .25; M.pop(a.matheus.x, 200, 'Cedo!', '#ff9bb4'); return; }
       feitas++; galinha(a.matheus, falta < .07 ? 'CÓÓÓ PERFEITO!' : ['CÓ!', 'CÓ CÓ!', 'BÓÓÓ!'][feitas % 3], falta < .07 ? '#8df09a' : '#fff8e6'); Som.bate(); Som.co();
       lanca(true);
     };
@@ -70,7 +70,7 @@ const Historias = window.Historias = [];
     const camera = () => Math.max(-60, Math.min(FIM + 420 - M.W, a.laura.x - M.W * .32));
     const a = M.monta({
       fundo: 'fundos', atores: { laura: { x: 118, y: 390, pose: 'agachado' }, maria: { x: 72, y: 388, pose: 'agachado' }, matheus: { x: 1560, pose: 'galinha', rosto: 'rindo' }, julia: { x: 1730, dir: -1, pose: 'galinha', rosto: 'rindo' } },
-      frente: c => { for (const x of moitas) arbusto(c, x, 408, 1.08); caixotes(c); },
+      frente: c => { for (const x of moitas) arbusto(c, x, 408); caixotes(c); },
     });
     const caixotes = c => { for (const [x, y] of [[1356, 356], [1408, 356], [1382, 304]]) { caixa(c, '#d99a55', x, y, 52, 52, 3); c.strokeStyle = '#8a5232'; c.lineWidth = 5; c.beginPath(); c.moveTo(x + 7, y + 7); c.lineTo(x + 45, y + 45); c.stroke(); } };
     M.cena.cam = camera();
@@ -88,7 +88,7 @@ const Historias = window.Historias = [];
       const L = a.laura, m = a.maria;
       resta -= dt;
       if (resta <= 0) {
-        if (fase === 'brinca') { fase = 'suspeita'; resta = 1; Som.alerta(); for (const p of dupla) { p.pose = 'parado'; p.rosto = 'surpreso'; M.pop(p.x, 215, '?', '#ffc62e', 46); } }
+        if (fase === 'brinca') { fase = 'suspeita'; resta = 1; Som.alerta(); for (const p of dupla) { p.pose = 'parado'; p.rosto = 'surpreso'; M.pop(p.x, 215, '?', '#ffc62e', 2); } }
         else if (fase === 'suspeita') { fase = 'olha'; resta = 1.4; a.matheus.dir = a.julia.dir = -1; }
         else { fase = 'brinca'; resta = 2.6 + Math.random() * 1.2; a.matheus.dir = 1; for (const p of dupla) { p.pose = 'galinha'; p.rosto = 'rindo'; } }
       }
@@ -100,7 +100,7 @@ const Historias = window.Historias = [];
         L.x = Math.max(80, Math.min(FIM, L.x + d * 165 * dt)); if (d) L.dir = d;
         L.pose = d ? 'andando' : 'agachado';
         for (const x of moitas) if (Math.abs(L.x - x) < 40) salvo = Math.max(salvo, x);
-        if (fase === 'olha' && !coberta()) { pegas++; volta = .8; L.rosto = 'surpreso'; Som.erro(); M.pop(L.x, 215, 'Volta, volta!', '#ff9bb4', 28); }
+        if (fase === 'olha' && !coberta()) { pegas++; volta = .8; L.rosto = 'surpreso'; Som.erro(); M.pop(L.x, 215, 'Volta, volta!', '#ff9bb4'); }
       }
       const alvo = L.x - 46; m.pose = Math.abs(alvo - m.x) > 4 ? 'andando' : 'agachado'; m.dir = L.dir; m.x += (alvo - m.x) * Math.min(1, dt * 9);
       M.cena.cam = camera();
@@ -190,7 +190,7 @@ const Historias = window.Historias = [];
     await M.painel('Parte 4 de 4', 'Ninguém segura', 'O Matheus foi o primeiro a rir. Agora toque na tela ou aperte espaço bem rápido para todo mundo rir junto!', [['Começar', 1]]);
     let riso = 8, tempo = 0;
     const ordem = [a.matheus, a.pietro, a.laura, a.maria, a.julia];
-    M.aoAgir = () => { riso += 4.2; const p = todos[Math.random() * todos.length | 0]; Som.ha(); M.treme = Math.max(M.treme, .12); M.pop(p.x + Math.random() * 40 - 20, 225 - Math.random() * 40, ['HA!', 'HAHA!', 'KKKK!', 'HIHI!'][Math.random() * 4 | 0], ['#ffc62e', '#fff8e6', '#ff9bb4', '#8fe3f2'][Math.random() * 4 | 0], 24 + riso * .16); };
+    M.aoAgir = () => { riso += 4.2; const p = todos[Math.random() * todos.length | 0]; Som.ha(); M.treme = Math.max(M.treme, .12); M.pop(p.x + Math.random() * 40 - 20, 225 - Math.random() * 40, ['HA!', 'HAHA!', 'KKKK!', 'HIHI!'][Math.random() * 4 | 0], ['#ffc62e', '#fff8e6', '#ff9bb4', '#8fe3f2'][Math.random() * 4 | 0]); };
     M.cena.atualiza = dt => { tempo += dt; riso = Math.max(0, riso - 7 * dt); ordem.forEach((p, i) => { if (riso > i * 19) { p.pose = p.rosto = 'rindo'; } else { p.pose = 'parado'; p.rosto = 'feliz'; } }); M.placar('Risada geral', riso); };
     await ate(() => riso >= 100);
     M.aoAgir = null; M.cena.atualiza = null; M.placar(''); Som.vitoria();
@@ -212,9 +212,10 @@ const Historias = window.Historias = [];
     fim: 'No outro dia, a escola inteira queria jogar a peteca da galinha.',
     partes: [pecaPeteca, pecaEspia, pecaCorrida, cenaPietro, pecaRisada],
     capa(c) {
-      Cenarios.fundos(c, { x0: 0, x1: 640, y0: 0, y1: 460 }, 1);
-      boneco(c, { id: 'matheus', x: 230, y: 408, tam: 1.45, pose: 'galinha', rosto: 'rindo', t: .3 }); boneco(c, { id: 'julia', x: 450, y: 408, tam: 1.45, dir: -1, pose: 'rebate', rosto: 'rindo', t: 1 });
-      peteca(c, 340, 130, .5); arbusto(c, 56, 418, 1.1);
+      c.translate(-60, -141);
+      Cenarios.fundos(c, { x0: 0, x1: 540, y0: 0, y1: 480 }, 1);
+      boneco(c, { id: 'matheus', x: 210, y: 396, pose: 'galinha', rosto: 'rindo', t: .3 }); boneco(c, { id: 'julia', x: 372, y: 396, dir: -1, pose: 'rebate', rosto: 'rindo', t: 1 });
+      peteca(c, 291, 219, .5); arbusto(c, 96, 411);
     },
   });
 }
