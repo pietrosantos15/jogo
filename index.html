@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Histórias do recreio</title>
+<meta name="claude:search" content="Jogo 2D em português com um menu de histórias de escola para escolher. A primeira história mistura diálogos engraçados e minigames: rebater peteca, andar escondido, correr pulando obstáculos e encher o medidor de risada. Visual de desenho animado colorido, com teclado ou toque.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="palco" aria-hidden="true"></canvas>
+
+<main id="inicio" class="tela">
+  <h1>Histórias<br>do recreio</h1>
+  <button id="jogar" class="grande">Jogar</button>
+</main>
+
+<main id="selecao" class="tela" hidden>
+  <header>
+    <button id="voltar">Voltar</button>
+    <h2>Escolha uma história</h2>
+  </header>
+  <div id="cartoes"></div>
+</main>
+
+<div id="hud" hidden>
+  <div id="placar" role="status"></div>
+  <button id="pausar">Pausa</button>
+</div>
+
+<div id="controles" hidden>
+  <button data-tecla="esq" aria-label="Andar para a esquerda"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button>
+  <button data-tecla="dir" aria-label="Andar para a direita"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></button>
+</div>
+
+<section id="dialogo" hidden aria-live="polite">
+  <canvas id="retrato" width="220" height="220" aria-hidden="true"></canvas>
+  <div><b id="quem"></b><p id="texto"></p><div id="opcoes"></div></div>
+  <span id="seguir">Toque ou espaço</span>
+</section>
+
+<section id="painel" hidden role="dialog" aria-labelledby="painel-titulo">
+  <div>
+    <p id="painel-sobre"></p>
+    <h2 id="painel-titulo"></h2>
+    <div id="painel-corpo"></div>
+    <div id="painel-botoes"></div>
+  </div>
+</section>
+
+<button id="som" aria-pressed="true">Som ligado</button>
+
+<script src="js/som.js"></script>
+<script src="js/personagens.js"></script>
+<script src="js/cenarios.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/historias/01-matheus.js"></script>
+<script src="js/historias/em-breve.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
