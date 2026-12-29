@@ -1,5 +1,7 @@
 # Histórias do recreio
 
+> O repositório tem dois jogos: este, na raiz, e o [Farol](farol/), na pasta `farol/`.
+
 Jogo 2D em pixel art, de navegador. Abra o `index.html` com dois cliques: não precisa instalar nada.
 
 O menu leva a uma tela com várias histórias. A primeira, **A história do Matheus**, tem quatro minigames; as outras estão reservadas como "Em breve".

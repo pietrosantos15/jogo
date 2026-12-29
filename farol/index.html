@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Farol</title>
+<meta name="claude:search" content="Jogo 2D de sobrevivência em pixel art, em português. De dia a pessoa navega de barco juntando madeira, óleo e peças; de noite gira a luz de um farol para queimar criaturas que saem do mar. Mistura defesa de base com exploração, visual escuro com facho de luz, para toque ou teclado.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&family=VT323&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela" aria-hidden="true"></canvas>
+
+<main id="titulo">
+  <h1>Farol</h1>
+  <p>Eles só temem a luz.</p>
+  <div><button id="comecar" class="forte">Começar</button><button id="continuar" hidden>Continuar</button></div>
+</main>
+
+<div id="hud" hidden>
+  <div id="estado"><b id="fase"></b><i id="tempo"></i><span id="vidas" role="img"></span><label id="oleo-l">Óleo <i id="oleo"></i></label><span id="carga"></span></div>
+  <button id="pausar">Pausa</button>
+</div>
+<div id="acoes">
+  <button id="acao" class="forte" hidden></button>
+  <button id="foco" hidden>Foco</button>
+</div>
+<button id="som">Som ligado</button>
+
+<section id="painel" hidden role="dialog" aria-labelledby="p-titulo"><div>
+  <h2 id="p-titulo"></h2><div id="p-corpo"></div><div id="p-botoes"></div>
+</div></section>
+
+<script src="js/som.js"></script>
+<script src="js/arte.js"></script>
+<script src="js/jogo.js"></script>
+</body>
+</html>
