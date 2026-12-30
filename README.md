@@ -1,6 +1,6 @@
 # Histórias do recreio
 
-> O repositório tem dois jogos: este, na raiz, e o [Farol](farol/), na pasta `farol/`.
+> O repositório tem três jogos: este, na raiz, o [Farol](farol/) e o [Corre, Caramelo!](caramelo/).
 
 Jogo 2D em pixel art, de navegador. Abra o `index.html` com dois cliques: não precisa instalar nada.
 

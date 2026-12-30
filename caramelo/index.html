@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Corre, Caramelo!</title>
+<meta name="claude:search" content="Jogo de corrida infinita em 3D, em português, no estilo dos corredores de três pistas. Um cachorro caramelo foge com uma linguiça por uma rua colorida, desviando de kombis e ônibus, pulando caixotes e rolando por baixo de varais. Junta ossos, usa ímã, skate e pipa e troca de cachorro. Toque ou teclado.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela" aria-hidden="true"></canvas>
+<main id="menu">
+  <h1>Corre,<br>Caramelo!</h1>
+  <p>Ele roubou a linguiça do churrasco.<br>A Dona Neide viu.</p>
+  <div><button id="correr" class="forte">Correr</button><button id="abrir-loja">Cachorros</button></div>
+  <span id="recorde"></span>
+</main>
+<div id="hud" hidden>
+  <div><b id="pontos">0</b><span><svg viewBox="0 0 24 24"><path d="M5 9a3 3 0 1 1 3-4 3 3 0 0 1 2 5l5 5a3 3 0 1 1 4 4 3 3 0 1 1-5-1l-5-5a3 3 0 0 1-4-4z"/></svg><i id="ossos">0</i></span></div>
+  <button id="pausar" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+</div>
+<div id="poderes"></div>
+<div id="aviso" role="status"></div>
+<button id="som">Som ligado</button>
+<section id="painel" hidden role="dialog" aria-labelledby="p-titulo"><div><h2 id="p-titulo"></h2><div id="p-corpo"></div><div id="p-botoes"></div></div></section>
+<script src="js/three.min.js"></script>
+<script src="js/som.js"></script>
+<script src="js/modelos.js"></script>
+<script src="js/jogo.js"></script>
+</body>
+</html>
